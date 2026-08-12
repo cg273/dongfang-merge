@@ -1,0 +1,40 @@
+# Mac 系统文件
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.Spotlight-V100
+.Trashes
+
+# Cursor / VS Code / 编辑器配置
+.cursor/
+.vscode/
+*.code-workspace
+.idea/
+*.swp
+*.swo
+*~
+
+# 临时文件
+*.tmp
+*.temp
+*.log
+*.bak
+*.cache
+Thumbs.db
+
+# 依赖（未来若引入 npm / 构建工具）
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# 构建输出（预留）
+dist/
+build/
+.cache/
