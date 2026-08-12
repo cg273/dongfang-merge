@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>灵隐小院</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 首页 -->
+  <div id="screen-home" class="screen screen--launch is-active">
+    <div class="launch-card">
+      <h1 class="launch-title">灵隐小院</h1>
+      <p class="launch-tagline">东方合成 · 灵脉初醒</p>
+      <div class="launch-actions">
+        <button class="btn-launch-primary" id="btn-enter-world">进入世界</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 世界界面 -->
+  <div id="screen-world" class="screen screen--launch">
+    <div class="launch-card">
+      <h1 class="launch-title">灵隐小院</h1>
+      <p class="launch-tagline">东方合成 · 灵脉初醒</p>
+      <div class="chapter-entry">
+        <p class="chapter-label">第一章</p>
+        <h2 class="chapter-entry-title" id="world-chapter-title">初识灵植</h2>
+        <p class="chapter-entry-status" id="world-chapter-status">未开始</p>
+        <button class="btn-launch-primary" id="btn-enter-chapter-1">进入第一章</button>
+      </div>
+      <div class="launch-actions">
+        <button class="btn-launch-secondary" id="btn-world-settings">设置</button>
+        <button class="btn-launch-secondary" id="btn-world-back-home">返回首页</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 章节介绍 -->
+  <div id="screen-chapter" class="screen screen--launch">
+    <div class="launch-card">
+      <p class="chapter-label">第一章</p>
+      <h2 class="chapter-intro-title" id="chapter-intro-title">第一章·荒院初醒</h2>
+      <p class="chapter-intro-text" id="chapter-intro-text">
+        一座沉寂许久的小院，等待灵脉重新苏醒。
+      </p>
+      <button class="btn-launch-primary" id="btn-start-trial">开始试炼</button>
+    </div>
+  </div>
+
+  <!-- 第一章通关终局 -->
+  <div id="screen-ending" class="screen screen--launch">
+    <div class="launch-card">
+      <p class="chapter-label">第一章</p>
+      <h2 class="chapter-intro-title" id="ending-title">试炼完成</h2>
+      <p class="chapter-intro-text" id="ending-message">
+        恭喜完成全部试炼，灵脉已在你手中重新苏醒。
+      </p>
+      <div class="launch-actions">
+        <button class="btn-launch-primary" id="btn-ending-to-world">进入世界</button>
+        <button class="btn-launch-secondary" id="btn-ending-back-home">返回首页</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 游戏主界面 -->
+  <div id="screen-game" class="screen" tabindex="-1">
+    <div class="app">
+      <header class="header">
+        <h1 class="title">灵隐小院</h1>
+        <p class="subtitle">植物系合成 · 关卡试炼</p>
+      </header>
+
+      <section class="level-panel">
+        <div class="level-row">
+          <span class="level-label">当前关卡</span>
+          <span class="level-value" id="level-name">—</span>
+        </div>
+        <div class="level-row">
+          <span class="level-label">关卡目标</span>
+          <span class="level-value" id="level-goal">—</span>
+        </div>
+        <div class="level-row">
+          <span class="level-label">当前进度</span>
+          <span class="level-value" id="level-progress">—</span>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="stat">
+          <span class="stat-label">历史最高合成</span>
+          <span class="stat-value" id="highest-level">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">灵气值</span>
+          <span class="stat-value" id="spirit-energy">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">步数</span>
+          <span class="stat-value" id="move-count">0</span>
+        </div>
+        <button class="btn-restart" id="btn-restart">重开本关</button>
+        <button class="btn-return-world" id="btn-return-world">返回世界</button>
+      </section>
+
+      <section class="board-wrapper">
+        <div class="board" id="board"></div>
+        <p class="hint">使用方向键或滑动屏幕操作</p>
+        <p class="invalid-move-hint hidden" id="invalid-move-hint">灵力无法流转</p>
+      </section>
+
+      <section class="legend">
+        <h2 class="legend-title">植物合成链</h2>
+        <ul class="legend-list" id="legend-list"></ul>
+      </section>
+    </div>
+
+    <div class="modal hidden" id="level-complete-modal">
+      <div class="modal-content">
+        <h2 class="modal-title" id="modal-title">通关！</h2>
+        <p class="modal-message" id="modal-message">目标已达成</p>
+        <button class="btn-primary" id="btn-next-level">下一关</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="settings-modal">
+    <div class="modal-content modal-content--settings">
+      <h2 class="modal-title">设置</h2>
+
+      <section class="settings-section">
+        <h3 class="settings-heading">操作说明</h3>
+        <ul class="settings-help">
+          <li>使用方向键、WASD、滑动或拖拽移动棋子</li>
+          <li>两个相同植物相撞会合成更高等级</li>
+          <li>完成关卡目标即可通关，进入下一关</li>
+          <li>棋盘无可用步数时会提示「灵气枯竭」，可重开本关</li>
+          <li>游戏中可随时「返回世界」，进度会自动保存</li>
+          <li>「历史最高合成」记录你的历史最佳成果，不代表当前棋盘</li>
+        </ul>
+      </section>
+
+      <section class="settings-section">
+        <button class="btn-danger" id="btn-clear-save" type="button">清除存档</button>
+        <div class="settings-confirm hidden" id="settings-clear-confirm">
+          <p class="settings-confirm-text">确定要清除全部进度吗？此操作不可恢复。</p>
+          <div class="settings-confirm-actions">
+            <button class="btn-danger" id="btn-clear-save-confirm" type="button">确认清除</button>
+            <button class="btn-launch-secondary settings-btn-cancel" id="btn-clear-save-cancel" type="button">取消</button>
+          </div>
+        </div>
+      </section>
+
+      <button class="btn-primary" id="btn-settings-close" type="button">关闭</button>
+    </div>
+  </div>
+
+  <p class="save-toast hidden" id="save-toast" role="status"></p>
+
+  <script src="js/config.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/flow.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/dev.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
